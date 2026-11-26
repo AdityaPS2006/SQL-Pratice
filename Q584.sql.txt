@@ -1,0 +1,15 @@
+SELECT name 
+FROM Customer
+WHERE referee_id!=2 OR referee_id IS NULL;
+
+SELECT name
+FROM Customer
+WHERE CASE
+      WHEN referee_id!=2 OR referee_id IS null
+      THEN 1
+      ELSE 0
+END=1;
+
+SELECT name
+FROM Customer
+WHERE IF(referee_id!=2 OR referee_id IS NULL,1,0)=1;
