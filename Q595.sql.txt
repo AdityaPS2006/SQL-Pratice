@@ -1,0 +1,18 @@
+SELECT name,population,area
+FROM World
+WHERE population>=25000000 OR area>=3000000;
+
+
+SELECT name,population,area 
+FROM World
+WHERE CASE 
+     WHEN
+     area>=3000000 OR population>=25000000
+     THEN 1
+     ELSE 0
+END=1;
+
+
+SELECT name,population,area
+FROM World
+WHERE IF(area>=3000000 OR population>=25000000,1,0)=1;
