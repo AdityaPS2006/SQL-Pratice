@@ -1,0 +1,16 @@
+SELECT tweet_id
+FROM Tweets
+WHERE LENGTH(content)>15;
+
+
+SELECT DISTINCT tweet_id
+FROM Tweets 
+GROUP BY tweet_id,content
+HAVING LENGTH(content)>15;
+
+SELECT t1.tweet_id
+FROM Tweets AS t1
+WHERE EXISTS (SELECT 1
+              FROM Tweets AS t2
+              WHERE t1.tweet_id=t2.tweet_id
+              AND LENGTH(t2.content)>15);
