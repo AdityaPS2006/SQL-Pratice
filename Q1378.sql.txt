@@ -1,0 +1,10 @@
+SELECT eu.unique_id,e.name
+FROM Employees AS e
+LEFT JOIN EmployeeUNI AS eu
+ON e.id=eu.id;
+
+
+SELECT (SELECT eu.unique_id
+        FROM EmployeeUNI AS eu
+        WHERE eu.id=e.id) AS unique_id,e.name
+FROM Employees AS e;
