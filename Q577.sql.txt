@@ -1,0 +1,37 @@
+SELECT e.name,b.bonus
+FROM Employee AS e
+LEFT JOIN Bonus As b
+ON e.empId=b.empId
+WHERE b.bonus<1000 OR b.bonus IS NULL;
+
+
+
+SELECT e.name,b.bonus
+FROM Employee AS e
+LEFT JOIN Bonus AS b
+ON e.empId=b.empId
+WHERE b.bonus<1000 OR NOT EXISTS(SELECT 1
+                                 FROM Bonus AS b2
+                                 WHERE e.empId=b2.empId);
+
+
+
+
+
+
+SELECT e.name,b.bonus
+FROM Employee AS e
+LEFT JOIN Bonus AS b
+ON e.empId=b.empId
+WHERE b.bonus<1000 
+
+UNION 
+
+
+SELECT e.name,b.bonus
+FROM Employee AS e
+LEFT JOIN Bonus AS b
+ON e.empId=b.empId
+WHERE NOT EXISTS (SELECT 1
+                  FROM bonus AS b2
+                  WHERE e.empId=b2.empId);
